@@ -109,16 +109,16 @@ Now let's generate some events...
 ```scala
 List.fill(10)(arbPlaybackEvt.arbitrary.sample).flatten
 // res0: List[PlaybackEvent] = List(
-//   Resumed(0655-01-05T15:06:23.223Z, 04f02148-679b-4a48-9260-78c472de458e),
-//   Ended(+123572052-07-02T13:25:14.557Z, f5418792-5d78-47bd-a492-e7bd43337067),
-//   Started(2109-08-17T03:04:26.252Z, 51a8f992-2d6b-40fb-83f3-3ed26860eab6),
-//   Resumed(1092-07-19T14:17:32.432Z, c4b52c20-e0a7-4c7e-91a7-6140ea47a0b3),
-//   Ended(4000-11-03T00:00:00Z, 7d76f9fc-1cd9-4fc0-82d2-8c5af5cfdc39),
-//   Started(+23862233-01-01T05:00:00Z, 1287eefb-989f-437a-aa34-df48b483e50b),
-//   Resumed(1970-01-01T23:59:59.059Z, dd7ac23b-b302-4ce3-9518-56e50d35a085),
-//   Paused(1970-01-31T00:00:00Z, 7bef4af3-53ac-4698-b45c-51e27f46c903),
-//   Resumed(3912-05-14T13:03:00.616Z, 5d614a16-aa99-4708-9800-40b5643414c1),
-//   Paused(1970-01-01T00:00:00.001Z, fefbd64e-c5a9-484a-a66c-c1fd5ec6f648)
+//   Started(3669-07-23T23:59:59.059Z, aa025b35-82bc-419c-bcee-9c1b4db4a1c0),
+//   Started(1969-12-31T00:00:00Z, 96676626-ce89-44a1-8c29-a08e78e3d172),
+//   Ended(0872-02-20T23:36:59.290Z, f00f04eb-6a2a-4f74-8911-b18b3902aad5),
+//   Resumed(2791-12-11T16:44:51.503Z, 4790b154-c008-4cae-9d85-5f1e35d84dcb),
+//   Resumed(4000-11-30T20:17:29.116Z, 67aa37f9-5ba3-4c75-9a99-5eb0d5bfdf1a),
+//   Paused(2085-09-30T10:17:48.368Z, c64da1ae-aca5-4ed8-9008-3f6cb74a4213),
+//   Started(0000-12-30T13:05:58.151Z, 88c11368-b124-4c08-9fc8-59150d2b3d9e),
+//   Started(0004-10-29T18:45:57.274Z, f0f16d94-b1ee-4ee6-9813-6258a17f6e3a),
+//   Started(0094-10-30T02:57:39.110Z, c6206b47-1d97-4be8-beb2-40fc11aaa979),
+//   Paused(0572-01-27T23:59:59.059Z, c1bb87c6-8ca2-4136-b63b-7b8f653e68cf)
 // )
 ```
 
@@ -176,8 +176,8 @@ def session: Stream[IO, PlaybackEvent] = for {
 ```scala
 session.compile.toList.unsafeRunSync()
 // res2: List[PlaybackEvent] = List(
-//   Started(2019-11-26T12:00:00Z, 70db4270-60c5-40ca-9679-888bf22da468),
-//   Ended(2019-11-26T12:01:00Z, 70db4270-60c5-40ca-9679-888bf22da468)
+//   Started(2019-11-26T12:00:00Z, c9fa2a88-6844-4b18-be8b-b3e3ff52be6d),
+//   Ended(2019-11-26T12:01:00Z, c9fa2a88-6844-4b18-be8b-b3e3ff52be6d)
 // )
 ```
 
@@ -209,9 +209,9 @@ idealSession
   .compile
   .drain
   .unsafeRunAsyncAndForget()
-// Started(2018-12-20T00:00:00Z,22efb87c-947c-4c71-9f2b-004ca2157658)
+// Started(2018-12-20T00:00:00Z,cb50834b-739a-4220-831e-84a7ecd7b26e)
 testContext.tick(1.hour)
-// Ended(2018-12-20T00:30:00Z,22efb87c-947c-4c71-9f2b-004ca2157658)
+// Ended(2018-12-20T00:30:00Z,cb50834b-739a-4220-831e-84a7ecd7b26e)
 ```
 
 ---
@@ -245,16 +245,16 @@ Stream.emit(idealSession)
 
 ```scala
 testContext.tick(1.hour)
-// Started(2018-12-20T01:00:00Z,d945ed34-0795-4ecc-abc7-b806b0833fba)
-// Started(2018-12-20T01:00:00Z,1c21513f-a9d9-4c2e-b91f-7a9838091256)
-// Started(2018-12-20T01:00:00Z,f58fd89b-c58c-4ba1-9c0f-6f36fe3514a5)
-// Ended(2018-12-20T01:30:00Z,1c21513f-a9d9-4c2e-b91f-7a9838091256)
-// Ended(2018-12-20T01:30:00Z,d945ed34-0795-4ecc-abc7-b806b0833fba)
-// Ended(2018-12-20T01:30:00Z,f58fd89b-c58c-4ba1-9c0f-6f36fe3514a5)
-// Started(2018-12-20T01:30:00Z,e216af8e-e015-4722-b8f3-5fbe33a9fe80)
-// Started(2018-12-20T01:30:00Z,61374661-e72e-4bf6-9d1e-ff5d32456b51)
-// Ended(2018-12-20T02:00:00Z,e216af8e-e015-4722-b8f3-5fbe33a9fe80)
-// Ended(2018-12-20T02:00:00Z,61374661-e72e-4bf6-9d1e-ff5d32456b51)
+// Started(2018-12-20T01:00:00Z,e4d39cbc-acf5-4e71-9e7a-21e03ee080c8)
+// Started(2018-12-20T01:00:00Z,03c1c63c-8fd5-416b-9221-b014dd4e5ad1)
+// Started(2018-12-20T01:00:00Z,309dee14-1440-4173-93e8-d463fcd33796)
+// Ended(2018-12-20T01:30:00Z,e4d39cbc-acf5-4e71-9e7a-21e03ee080c8)
+// Ended(2018-12-20T01:30:00Z,309dee14-1440-4173-93e8-d463fcd33796)
+// Ended(2018-12-20T01:30:00Z,03c1c63c-8fd5-416b-9221-b014dd4e5ad1)
+// Started(2018-12-20T01:30:00Z,4815e163-1ccf-40f4-bcde-7cfe5ddfed2e)
+// Started(2018-12-20T01:30:00Z,5c6e6bd4-b92e-4477-845f-de46d0e284a5)
+// Ended(2018-12-20T02:00:00Z,4815e163-1ccf-40f4-bcde-7cfe5ddfed2e)
+// Ended(2018-12-20T02:00:00Z,5c6e6bd4-b92e-4477-845f-de46d0e284a5)
 ```
 
 ???
@@ -294,18 +294,18 @@ Stream.emits(List(idealSession, pauseSession))
 
 ```scala
 testContext.tick(1.hour)
-// Started(2018-12-20T02:00:00Z,99903c73-5173-48b8-a64f-40cad0af0ef4)
-// Started(2018-12-20T02:00:00Z,3c6ec711-b007-4baa-8b2d-94eae68b7b42)
-// Started(2018-12-20T02:00:00Z,e0e77091-8528-454f-a280-c0122cb46476)
-// Paused(2018-12-20T02:00:20Z,3c6ec711-b007-4baa-8b2d-94eae68b7b42)
-// Resumed(2018-12-20T02:00:25Z,3c6ec711-b007-4baa-8b2d-94eae68b7b42)
-// Ended(2018-12-20T02:20:25Z,3c6ec711-b007-4baa-8b2d-94eae68b7b42)
-// Started(2018-12-20T02:20:25Z,ae434f52-d564-488f-b98c-b455f2916f30)
-// Paused(2018-12-20T02:20:45Z,ae434f52-d564-488f-b98c-b455f2916f30)
-// Resumed(2018-12-20T02:20:50Z,ae434f52-d564-488f-b98c-b455f2916f30)
-// Ended(2018-12-20T02:30:00Z,e0e77091-8528-454f-a280-c0122cb46476)
-// Ended(2018-12-20T02:30:00Z,99903c73-5173-48b8-a64f-40cad0af0ef4)
-// Ended(2018-12-20T02:40:50Z,ae434f52-d564-488f-b98c-b455f2916f30)
+// Started(2018-12-20T02:00:00Z,6812f64a-5b43-45ad-a8f9-2b5790109175)
+// Started(2018-12-20T02:00:00Z,93da503c-3ad0-40fb-a4cb-9d3ef18db2a9)
+// Started(2018-12-20T02:00:00Z,26397c1e-7622-46f0-9166-eb294f7a819a)
+// Paused(2018-12-20T02:00:20Z,93da503c-3ad0-40fb-a4cb-9d3ef18db2a9)
+// Resumed(2018-12-20T02:00:25Z,93da503c-3ad0-40fb-a4cb-9d3ef18db2a9)
+// Ended(2018-12-20T02:20:25Z,93da503c-3ad0-40fb-a4cb-9d3ef18db2a9)
+// Started(2018-12-20T02:20:25Z,e1b8146c-7025-4794-9274-210a8ce96b50)
+// Paused(2018-12-20T02:20:45Z,e1b8146c-7025-4794-9274-210a8ce96b50)
+// Resumed(2018-12-20T02:20:50Z,e1b8146c-7025-4794-9274-210a8ce96b50)
+// Ended(2018-12-20T02:30:00Z,26397c1e-7622-46f0-9166-eb294f7a819a)
+// Ended(2018-12-20T02:30:00Z,6812f64a-5b43-45ad-a8f9-2b5790109175)
+// Ended(2018-12-20T02:40:50Z,e1b8146c-7025-4794-9274-210a8ce96b50)
 ```
 
 ---
@@ -336,8 +336,8 @@ f.value
 // res11: Option[scala.util.Try[List[PlaybackEvent]]] = Some(
 //   Success(
 //     List(
-//       Started(2018-12-20T03:00:00Z, 36d18748-98ce-4e22-afaf-01864f3152b4),
-//       Ended(2018-12-20T03:30:00Z, 36d18748-98ce-4e22-afaf-01864f3152b4)
+//       Started(2018-12-20T03:00:00Z, 434ba32a-1720-4b03-afcf-580509207b2a),
+//       Ended(2018-12-20T03:30:00Z, 434ba32a-1720-4b03-afcf-580509207b2a)
 //     )
 //   )
 // )
